@@ -47,14 +47,14 @@
     const LIFF_ID = "2011587003-lxtbwXJF";
     
     // ⚠️ 請修改為您最新的 Web 應用程式網址！
-   const GAS_API_URL = "https://script.google.com/macros/s/AKfycbx_MXhZ2pBD3gKWvsH7wkCIaG1DDF9Lr8eeVEjDMNh1gXXL4nc3oUZuxHBc3kwx9D3E/exec";
+    const GAS_API_URL = "https://script.google.com/macros/s/AKfycbx_MXhZ2pBD3gKWvsH7wkCIaG1DDF9Lr8eeVEjDMNh1gXXL4nc3oUZuxHBc3kwx9D3E/exec";
 
     const i18n = {
-      zh: { user: "訂購人", category: "類別", today: "今日", store: "店家", current: "目前已訂購", submit: "提交 / 修改訂單", cancel: "取消今日訂購", selectAlert: "請選擇餐點！", confirmCancel: "確定要取消今日訂單嗎？（將自表單刪除）", regTitle: "身份設定 / 修改資料", empId: "工號 (Emp ID)", name: "姓名", bindBtn: "確認登入 / 儲存", addRice: "加購白飯 (+$10)", successTitle: "🎉 訂購成功！", reOrder: "修改訂單", closedTitle: "⏰ 目前非開放訂餐時間", closedMsg: "開放訂餐時段：<br><b>【中餐】{lunch}</b><br><b>【晚餐】{dinner}</b>", editProfile: "⚙️ 修改個人資料", reqAuth: "申請修改授權 (寄送Email)", backToOrder: "⬅️ 返回訂餐頁面", mealItem: "餐點品項", totalAmount: "合計金額", noMenu: "今日無排定店家或菜單品項尚未上架", empIdAlert: "工號格式錯誤！必須為 1 個英文字母加 5 個數字 (例：A12345)" },
-      en: { user: "User", category: "Category", today: "Today", store: "Store", current: "Current Order", submit: "Submit / Update Order", cancel: "Cancel Today's Order", selectAlert: "Please select a meal!", confirmCancel: "Are you sure you want to cancel today's order?", regTitle: "Profile Settings", empId: "Employee ID", name: "Name", bindBtn: "Submit / Save", addRice: "Add Extra Rice (+$10)", successTitle: "🎉 Order Successful!", reOrder: "Modify Order", closedTitle: "⏰ Ordering Currently Closed", closedMsg: "Ordering Hours:<br><b>[Lunch] {lunch}</b><br><b>[Dinner] {dinner}</b>", editProfile: "⚙️ Edit Profile", reqAuth: "Request Edit Auth", backToOrder: "⬅️ Back to Order", mealItem: "Meal", totalAmount: "Total Amount", noMenu: "No store scheduled today or menu not uploaded yet.", empIdAlert: "Invalid ID! Must be 1 letter + 5 digits (e.g., A12345)" },
-      id: { user: "Pemesan", category: "Kategori", today: "Hari ini", store: "Toko", current: "Pesanan saat ini", submit: "Kirim / Ubah Pesanan", cancel: "Batalkan Pesanan", selectAlert: "Silakan pilih makanan!", confirmCancel: "Yakin ingin membatalkan pesanan hari ini?", regTitle: "Verifikasi Profil", empId: "ID Karyawan", name: "Nama", bindBtn: "Kirim / Masuk", addRice: "Tambah Nasi (+$10)", successTitle: "🎉 Pesanan Berhasil!", reOrder: "Ubah Pesanan", closedTitle: "⏰ Pemesanan Ditutup", closedMsg: "Jam Pemesanan:<br><b>[Makan Siang] {lunch}</b><br><b>[Makan Malam] {dinner}</b>", editProfile: "⚙️ Ubah Profil", reqAuth: "Minta Izin", backToOrder: "⬅️ Kembali", mealItem: "Menu Pesanan", totalAmount: "Total Harga", noMenu: "Tidak ada toko yang dijadwalkan hari ini atau menu belum diunggah.", empIdAlert: "Format ID salah! Harus 1 huruf + 5 angka (contoh: A12345)" },
-      vi: { user: "Người đặt", category: "Loại", today: "Hôm nay", store: "Cửa hàng", current: "Đã đặt", submit: "Gửi / Sửa Đơn", cancel: "Hủy đặt hôm nay", selectAlert: "Vui lòng chọn món!", confirmCancel: "Bạn chắc muốn hủy đơn hôm nay?", regTitle: "Hồ sơ", empId: "Mã NV", name: "Tên", bindBtn: "Gửi / Đăng nhập", addRice: "Thêm cơm (+$10)", successTitle: "🎉 Thành công!", reOrder: "Sửa đơn hàng", closedTitle: "⏰ Đã đóng cửa", closedMsg: "Giờ đặt cơm:<br><b>[Trưa] {lunch}</b><br><b>[Tối] {dinner}</b>", editProfile: "⚙️ Sửa thông tin", reqAuth: "Xin quyền sửa", backToOrder: "⬅️ Quay lại", mealItem: "Món ăn", totalAmount: "Tổng cộng", noMenu: "Không có cửa hàng nào được lên lịch hôm nay hoặc thực đơn chưa được tải lên.", empIdAlert: "Sai mã NV! Phải là 1 chữ cái + 5 số (vd: A12345)" },
-      my: { user: "မှာယူသူ", category: "အမျိုးအစား", today: "ယနေ့", store: "ဆိုင်", current: "လက်ရှိမှာထားသည်", submit: "အတည်ပြုသည်", cancel: "ယနေ့မှာယူမှုဖျက်မည်", selectAlert: "ကျေးဇူးပြု၍ ဟင်းပွဲရွေးပါ!", confirmCancel: "ဖျက်ရန် သေချာပါသလား?", regTitle: "ကိုယ်ရေးအချက်အလက်", empId: "ဝန်ထမ်းနံပါတ်", name: "အမည်", bindBtn: "သိမ်းမည် / ဝင်မည်", addRice: "ထမင်း (+$10)", successTitle: "🎉 အောင်မြင်ပါသည်!", reOrder: "ပြင်မည်", closedTitle: "⏰ ပိတ်ပါသည်", closedMsg: "မှာယူနိုင်သည့်အချိန်:<br><b>[နေ့လယ်စာ] {lunch}</b><br><b>[ညစာ] {dinner}</b>", editProfile: "⚙️ ပြင်မည်", reqAuth: "ခွင့်ပြုချက်တောင်းရန်", backToOrder: "⬅ နောက်သို့", mealItem: "မှာယူသောအစားအစာ", totalAmount: "ကျသင့်ငွေစုစုပေါင်း", noMenu: "ယနေ့အတွက်ဆိုင်မရှိသေးပါ သို့မဟုတ် မီနူးမတင်ရသေးပါ။", empIdAlert: "ဝန်ထမ်းနံပါတ် မှားယွင်းနေပါသည်! အက္ခရာ ၁ လုံး + ဂဏန်း ၅ လုံး ဖြစ်ရမည် (ဥပမာ- A12345)" }
+      zh: { user: "訂購人", category: "類別", today: "今日", store: "店家", current: "目前已訂購", submit: "提交 / 修改訂單", cancel: "取消今日訂購", selectAlert: "請選擇餐點或勾選單點白飯！", confirmCancel: "確定要取消今日訂單嗎？（將自表單刪除）", regTitle: "身份設定 / 修改資料", empId: "工號 (Emp ID)", name: "姓名", bindBtn: "確認登入 / 儲存", addRice: "加購 / 單點白飯 (+$10)", riceOnlyLabel: "單點白飯", riceHint: "※ 可不選便當直接勾選單點白飯（再次點擊已選便當可取消選取）", successTitle: "🎉 訂購成功！", reOrder: "修改訂單", closedTitle: "⏰ 目前非開放訂餐時間", closedMsg: "開放訂餐時段：<br><b>【中餐】{lunch}</b><br><b>【晚餐】{dinner}</b>", editProfile: "⚙️ 修改個人資料", reqAuth: "申請修改授權 (寄送Email)", backToOrder: "⬅️ 返回訂餐頁面", mealItem: "餐點品項", totalAmount: "合計金額", noMenu: "今日無排定店家或菜單品項尚未上架", empIdAlert: "工號格式錯誤！必須為 1 個英文字母加 5 個數字 (例：A12345)" },
+      en: { user: "User", category: "Category", today: "Today", store: "Store", current: "Current Order", submit: "Submit / Update Order", cancel: "Cancel Today's Order", selectAlert: "Please select a meal or rice!", confirmCancel: "Are you sure you want to cancel today's order?", regTitle: "Profile Settings", empId: "Employee ID", name: "Name", bindBtn: "Submit / Save", addRice: "Add / Rice Only (+$10)", riceOnlyLabel: "Rice Only", riceHint: "* You can order rice alone without a meal (tap a selected meal again to uncheck)", successTitle: "🎉 Order Successful!", reOrder: "Modify Order", closedTitle: "⏰ Ordering Currently Closed", closedMsg: "Ordering Hours:<br><b>[Lunch] {lunch}</b><br><b>[Dinner] {dinner}</b>", editProfile: "⚙️ Edit Profile", reqAuth: "Request Edit Auth", backToOrder: "⬅️ Back to Order", mealItem: "Meal", totalAmount: "Total Amount", noMenu: "No store scheduled today or menu not uploaded yet.", empIdAlert: "Invalid ID! Must be 1 letter + 5 digits (e.g., A12345)" },
+      id: { user: "Pemesan", category: "Kategori", today: "Hari ini", store: "Toko", current: "Pesanan saat ini", submit: "Kirim / Ubah Pesanan", cancel: "Batalkan Pesanan", selectAlert: "Silakan pilih makanan atau nasi!", confirmCancel: "Yakin ingin membatalkan pesanan hari ini?", regTitle: "Verifikasi Profil", empId: "ID Karyawan", name: "Nama", bindBtn: "Kirim / Masuk", addRice: "Tambah / Nasi Saja (+$10)", riceOnlyLabel: "Nasi Saja", riceHint: "* Bisa pesan nasi saja tanpa lauk (klik ulang menu terpilih untuk membatalkan)", successTitle: "🎉 Pesanan Berhasil!", reOrder: "Ubah Pesanan", closedTitle: "⏰ Pemesanan Ditutup", closedMsg: "Jam Pemesanan:<br><b>[Makan Siang] {lunch}</b><br><b>[Makan Malam] {dinner}</b>", editProfile: "⚙️ Ubah Profil", reqAuth: "Minta Izin", backToOrder: "⬅️ Kembali", mealItem: "Menu Pesanan", totalAmount: "Total Harga", noMenu: "Tidak ada toko yang dijadwalkan hari ini atau menu belum diunggah.", empIdAlert: "Format ID salah! Harus 1 huruf + 5 angka (contoh: A12345)" },
+      vi: { user: "Người đặt", category: "Loại", today: "Hôm nay", store: "Cửa hàng", current: "Đã đặt", submit: "Gửi / Sửa Đơn", cancel: "Hủy đặt hôm nay", selectAlert: "Vui lòng chọn món hoặc cơm trắng!", confirmCancel: "Bạn chắc muốn hủy đơn hôm nay?", regTitle: "Hồ sơ", empId: "Mã NV", name: "Tên", bindBtn: "Gửi / Đăng nhập", addRice: "Thêm / Chỉ Cơm Trắng (+$10)", riceOnlyLabel: "Chỉ Cơm Trắng", riceHint: "* Có thể chỉ đặt cơm trắng không cần chọn món (nhấn lại món đã chọn để bỏ chọn)", successTitle: "🎉 Thành công!", reOrder: "Sửa đơn hàng", closedTitle: "⏰ Đã đóng cửa", closedMsg: "Giờ đặt cơm:<br><b>[Trưa] {lunch}</b><br><b>[Tối] {dinner}</b>", editProfile: "⚙️ Sửa thông tin", reqAuth: "Xin quyền sửa", backToOrder: "⬅️ Quay lại", mealItem: "Món ăn", totalAmount: "Tổng cộng", noMenu: "Không có cửa hàng nào được lên lịch hôm nay hoặc thực đơn chưa được tải lên.", empIdAlert: "Sai mã NV! Phải là 1 chữ cái + 5 số (vd: A12345)" },
+      my: { user: "မှာယူသူ", category: "အမျိုးအစား", today: "ယနေ့", store: "ဆိုင်", current: "လက်ရှိမှာထားသည်", submit: "အတည်ပြုသည်", cancel: "ယနေ့မှာယူမှုဖျက်မည်", selectAlert: "ကျေးဇူးပြု၍ ဟင်းပွဲ သို့မဟုတ် ထမင်းရွေးပါ!", confirmCancel: "ဖျက်ရန် သေချာပါသလား?", regTitle: "ကိုယ်ရေးအချက်အလက်", empId: "ဝန်ထမ်းနံပါတ်", name: "အမည်", bindBtn: "သိမ်းမည် / ဝင်မည်", addRice: "ထမင်းထပ်ထည့် / ထမင်းသီးသန့် (+$10)", riceOnlyLabel: "ထမင်းသီးသန့်", riceHint: "* ဟင်းပွဲမရွေးဘဲ ထမင်းသီးသန့်မှာယူနိုင်ပါသည် (ရွေးထားသောဟင်းပွဲကို ထပ်နှိပ်ပါက ဖျက်နိုင်သည်)", successTitle: "🎉 အောင်မြင်ပါသည်!", reOrder: "ပြင်မည်", closedTitle: "⏰ ပိတ်ပါသည်", closedMsg: "မှာယူနိုင်သည့်အချိန်:<br><b>[နေ့လယ်စာ] {lunch}</b><br><b>[ညစာ] {dinner}</b>", editProfile: "⚙️ ပြင်မည်", reqAuth: "ခွင့်ပြုချက်တောင်းရန်", backToOrder: "⬅ နောက်သို့", mealItem: "မှာယူသောအစားအစာ", totalAmount: "ကျသင့်ငွေစုစုပေါင်း", noMenu: "ယနေ့အတွက်ဆိုင်မရှိသေးပါ သို့မဟုတ် မီနူးမတင်ရသေးပါ။", empIdAlert: "ဝန်ထမ်းနံပါတ် မှားယွင်းနေပါသည်! အက္ခရာ ၁ လုံး + ဂဏန်း ၅ လုံး ဖြစ်ရမည် (ဥပမာ- A12345)" }
     };
 
     let currentLang = "zh";
@@ -271,35 +271,41 @@
       `;
 
       if (res.existingOrder) {
-        let orderedItemName = res.existingOrder.item; 
-        if (res.menu && res.menu.length > 0) {
-          const orderedNorm = normalizeStr(res.existingOrder.item);
-          const matchedItem = res.menu.find(m => 
-            normalizeStr(m.item_zh) === orderedNorm || 
-            normalizeStr(m.item_en) === orderedNorm || 
-            normalizeStr(m.item_id) === orderedNorm || 
-            normalizeStr(m.item_vi) === orderedNorm || 
-            normalizeStr(m.item_my) === orderedNorm
-          );
-          
-          if (matchedItem) {
-            if (currentLang === 'zh') orderedItemName = matchedItem.item_zh;
-            else if (currentLang === 'en' && matchedItem.item_en) orderedItemName = matchedItem.item_en;
-            else if (currentLang === 'id' && matchedItem.item_id) orderedItemName = matchedItem.item_id;
-            else if (currentLang === 'vi' && matchedItem.item_vi) orderedItemName = matchedItem.item_vi;
-            else if (currentLang === 'my' && matchedItem.item_my) orderedItemName = matchedItem.item_my;
+        if (res.existingOrder.item === "單點白飯") {
+          html += `<div class="card" style="border-left: 4px solid #07c160;">
+            <b>${t.current}：</b>${t.riceOnlyLabel} ($${res.existingOrder.ricePrice || 10})
+          </div>`;
+        } else {
+          let orderedItemName = res.existingOrder.item; 
+          if (res.menu && res.menu.length > 0) {
+            const orderedNorm = normalizeStr(res.existingOrder.item);
+            const matchedItem = res.menu.find(m => 
+              normalizeStr(m.item_zh) === orderedNorm || 
+              normalizeStr(m.item_en) === orderedNorm || 
+              normalizeStr(m.item_id) === orderedNorm || 
+              normalizeStr(m.item_vi) === orderedNorm || 
+              normalizeStr(m.item_my) === orderedNorm
+            );
+            
+            if (matchedItem) {
+              if (currentLang === 'zh') orderedItemName = matchedItem.item_zh;
+              else if (currentLang === 'en' && matchedItem.item_en) orderedItemName = matchedItem.item_en;
+              else if (currentLang === 'id' && matchedItem.item_id) orderedItemName = matchedItem.item_id;
+              else if (currentLang === 'vi' && matchedItem.item_vi) orderedItemName = matchedItem.item_vi;
+              else if (currentLang === 'my' && matchedItem.item_my) orderedItemName = matchedItem.item_my;
+            }
           }
-        }
-        
-        let riceText = "";
-        if (res.existingOrder.ricePrice > 0) {
-          const cleanRiceText = t.addRice.split(" (")[0]; 
-          riceText = ` <span style="color:#d9534f; font-weight:bold;">(+ ${cleanRiceText})</span>`;
-        }
+          
+          let riceText = "";
+          if (res.existingOrder.ricePrice > 0) {
+            const cleanRiceText = t.addRice.split(" (")[0]; 
+            riceText = ` <span style="color:#d9534f; font-weight:bold;">(+ ${cleanRiceText})</span>`;
+          }
 
-        html += `<div class="card" style="border-left: 4px solid #07c160;">
-          <b>${t.current}：</b>${orderedItemName} ($${res.existingOrder.price})${riceText}
-        </div>`;
+          html += `<div class="card" style="border-left: 4px solid #07c160;">
+            <b>${t.current}：</b>${orderedItemName} ($${res.existingOrder.price})${riceText}
+          </div>`;
+        }
       }
 
       if (!res.menu || res.menu.length === 0) {
@@ -323,6 +329,7 @@
         html += `
           <div class="rice-option">
             <label><input type="checkbox" id="addRice"> ${t.addRice}</label>
+            <div style="font-size:12px; color:#888; font-weight:normal; margin-top:4px;">${t.riceHint}</div>
           </div>
         </div>
         <button class="btn" id="submitBtn" onclick="submitOrder()">${t.submit}</button>`;
@@ -332,6 +339,19 @@
         html += `<button class="btn btn-danger" onclick="cancelOrder()">${t.cancel}</button>`;
       }
       document.getElementById('app').innerHTML = html;
+
+      // 允許再次點擊已選便當取消選取，方便改為單點白飯
+      let lastCheckedRadio = null;
+      document.querySelectorAll('input[name="food"]').forEach(radio => {
+        radio.addEventListener('click', function() {
+          if (lastCheckedRadio === this) {
+            this.checked = false;
+            lastCheckedRadio = null;
+          } else {
+            lastCheckedRadio = this;
+          }
+        });
+      });
     }
 
     async function submitRegister() {
@@ -402,11 +422,13 @@
     async function submitOrder() {
       const t = i18n[currentLang] || i18n["zh"];
       const selected = document.querySelector('input[name="food"]:checked');
-      if (!selected) return alert(t.selectAlert);
+      const addRiceCb = document.getElementById('addRice');
+      const isAddRice = addRiceCb ? addRiceCb.checked : false;
+
+      if (!selected && !isAddRice) return alert(t.selectAlert);
 
       const btn = document.getElementById('submitBtn');
       if (btn) btn.disabled = true;
-      const addRiceCb = document.getElementById('addRice');
 
       const payload = {
         mealType: globalData.mealType,
@@ -414,9 +436,9 @@
         name: globalData.user.name,
         category: globalData.user.category,
         storeName: globalData.storeName,
-        item: selected.value,
-        price: selected.dataset.price,
-        addRice: addRiceCb ? addRiceCb.checked : false
+        item: selected ? selected.value : "單點白飯",
+        price: selected ? selected.dataset.price : 0,
+        addRice: isAddRice
       };
 
       try {
@@ -435,9 +457,10 @@
 
     function showSuccessCard(detail) {
       const t = i18n[currentLang] || i18n["zh"];
+      const isRiceOnly = (detail.item === "單點白飯");
       
-      let displayItem = detail.item;
-      if (globalData && globalData.menu) {
+      let displayItem = isRiceOnly ? t.riceOnlyLabel : detail.item;
+      if (!isRiceOnly && globalData && globalData.menu) {
         const detailNorm = normalizeStr(detail.item);
         const matched = globalData.menu.find(m => 
           normalizeStr(m.item_zh) === detailNorm || 
@@ -457,7 +480,7 @@
       }
 
       let riceDesc = "";
-      if (detail.ricePrice > 0) {
+      if (!isRiceOnly && detail.ricePrice > 0) {
         const cleanRiceText = t.addRice.split(" (")[0]; 
         riceDesc = ` <span style="color:#d9534f; font-weight:bold;">(+ ${cleanRiceText})</span>`;
       }
