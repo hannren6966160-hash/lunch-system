@@ -4,7 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>翰仁企業 訂便當系統</title>
-  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <link rel="preconnect" href="https://script.google.com" crossorigin>
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+  <script defer src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 15px; background: #f8f9fa; color: #333; margin: 0; }
     .card { background: white; padding: 15px; border-radius: 8px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
@@ -26,6 +28,11 @@
     .success-card { text-align: center; border-top: 5px solid #07c160; }
     .closed-card { text-align: center; border-top: 5px solid #ff9800; }
     .status-icon { font-size: 48px; margin-bottom: 10px; }
+    .stock-tag { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: bold; }
+    .stock-tag:empty { display: none; }
+    .stock-left { background: #fff7e6; color: #d46b08; }
+    .stock-out { background: #e64340; color: white; }
+    label.sold-out { color: #aaa; cursor: not-allowed; }
   </style>
 </head>
 <body>
@@ -50,17 +57,21 @@
     const GAS_API_URL = "https://script.google.com/macros/s/AKfycbx_MXhZ2pBD3gKWvsH7wkCIaG1DDF9Lr8eeVEjDMNh1gXXL4nc3oUZuxHBc3kwx9D3E/exec";
 
     const i18n = {
-      zh: { user: "訂購人", category: "類別", today: "今日", store: "店家", current: "目前已訂購", submit: "提交 / 修改訂單", cancel: "取消今日訂購", selectAlert: "請選擇餐點或勾選單點白飯！", confirmCancel: "確定要取消今日訂單嗎？（將自表單刪除）", regTitle: "身份設定 / 修改資料", empId: "工號 (Emp ID)", name: "姓名", bindBtn: "確認登入 / 儲存", addRice: "加購 / 單點白飯 (+$10)", riceOnlyLabel: "單點白飯", riceHint: "※ 可不選便當直接勾選單點白飯（再次點擊已選便當可取消選取）", successTitle: "🎉 訂購成功！", reOrder: "修改訂單", closedTitle: "⏰ 目前非開放訂餐時間", closedMsg: "開放訂餐時段：<br><b>【中餐】{lunch}</b><br><b>【晚餐】{dinner}</b>", editProfile: "⚙️ 修改個人資料", reqAuth: "申請修改授權 (寄送Email)", backToOrder: "⬅️ 返回訂餐頁面", mealItem: "餐點品項", totalAmount: "合計金額", noMenu: "今日無排定店家或菜單品項尚未上架", empIdAlert: "工號格式錯誤！必須為 1 個英文字母加 5 個數字 (例：A12345)" },
-      en: { user: "User", category: "Category", today: "Today", store: "Store", current: "Current Order", submit: "Submit / Update Order", cancel: "Cancel Today's Order", selectAlert: "Please select a meal or rice!", confirmCancel: "Are you sure you want to cancel today's order?", regTitle: "Profile Settings", empId: "Employee ID", name: "Name", bindBtn: "Submit / Save", addRice: "Add / Rice Only (+$10)", riceOnlyLabel: "Rice Only", riceHint: "* You can order rice alone without a meal (tap a selected meal again to uncheck)", successTitle: "🎉 Order Successful!", reOrder: "Modify Order", closedTitle: "⏰ Ordering Currently Closed", closedMsg: "Ordering Hours:<br><b>[Lunch] {lunch}</b><br><b>[Dinner] {dinner}</b>", editProfile: "⚙️ Edit Profile", reqAuth: "Request Edit Auth", backToOrder: "⬅️ Back to Order", mealItem: "Meal", totalAmount: "Total Amount", noMenu: "No store scheduled today or menu not uploaded yet.", empIdAlert: "Invalid ID! Must be 1 letter + 5 digits (e.g., A12345)" },
-      id: { user: "Pemesan", category: "Kategori", today: "Hari ini", store: "Toko", current: "Pesanan saat ini", submit: "Kirim / Ubah Pesanan", cancel: "Batalkan Pesanan", selectAlert: "Silakan pilih makanan atau nasi!", confirmCancel: "Yakin ingin membatalkan pesanan hari ini?", regTitle: "Verifikasi Profil", empId: "ID Karyawan", name: "Nama", bindBtn: "Kirim / Masuk", addRice: "Tambah / Nasi Saja (+$10)", riceOnlyLabel: "Nasi Saja", riceHint: "* Bisa pesan nasi saja tanpa lauk (klik ulang menu terpilih untuk membatalkan)", successTitle: "🎉 Pesanan Berhasil!", reOrder: "Ubah Pesanan", closedTitle: "⏰ Pemesanan Ditutup", closedMsg: "Jam Pemesanan:<br><b>[Makan Siang] {lunch}</b><br><b>[Makan Malam] {dinner}</b>", editProfile: "⚙️ Ubah Profil", reqAuth: "Minta Izin", backToOrder: "⬅️ Kembali", mealItem: "Menu Pesanan", totalAmount: "Total Harga", noMenu: "Tidak ada toko yang dijadwalkan hari ini atau menu belum diunggah.", empIdAlert: "Format ID salah! Harus 1 huruf + 5 angka (contoh: A12345)" },
-      vi: { user: "Người đặt", category: "Loại", today: "Hôm nay", store: "Cửa hàng", current: "Đã đặt", submit: "Gửi / Sửa Đơn", cancel: "Hủy đặt hôm nay", selectAlert: "Vui lòng chọn món hoặc cơm trắng!", confirmCancel: "Bạn chắc muốn hủy đơn hôm nay?", regTitle: "Hồ sơ", empId: "Mã NV", name: "Tên", bindBtn: "Gửi / Đăng nhập", addRice: "Thêm / Chỉ Cơm Trắng (+$10)", riceOnlyLabel: "Chỉ Cơm Trắng", riceHint: "* Có thể chỉ đặt cơm trắng không cần chọn món (nhấn lại món đã chọn để bỏ chọn)", successTitle: "🎉 Thành công!", reOrder: "Sửa đơn hàng", closedTitle: "⏰ Đã đóng cửa", closedMsg: "Giờ đặt cơm:<br><b>[Trưa] {lunch}</b><br><b>[Tối] {dinner}</b>", editProfile: "⚙️ Sửa thông tin", reqAuth: "Xin quyền sửa", backToOrder: "⬅️ Quay lại", mealItem: "Món ăn", totalAmount: "Tổng cộng", noMenu: "Không có cửa hàng nào được lên lịch hôm nay hoặc thực đơn chưa được tải lên.", empIdAlert: "Sai mã NV! Phải là 1 chữ cái + 5 số (vd: A12345)" },
-      my: { user: "မှာယူသူ", category: "အမျိုးအစား", today: "ယနေ့", store: "ဆိုင်", current: "လက်ရှိမှာထားသည်", submit: "အတည်ပြုသည်", cancel: "ယနေ့မှာယူမှုဖျက်မည်", selectAlert: "ကျေးဇူးပြု၍ ဟင်းပွဲ သို့မဟုတ် ထမင်းရွေးပါ!", confirmCancel: "ဖျက်ရန် သေချာပါသလား?", regTitle: "ကိုယ်ရေးအချက်အလက်", empId: "ဝန်ထမ်းနံပါတ်", name: "အမည်", bindBtn: "သိမ်းမည် / ဝင်မည်", addRice: "ထမင်းထပ်ထည့် / ထမင်းသီးသန့် (+$10)", riceOnlyLabel: "ထမင်းသီးသန့်", riceHint: "* ဟင်းပွဲမရွေးဘဲ ထမင်းသီးသန့်မှာယူနိုင်ပါသည် (ရွေးထားသောဟင်းပွဲကို ထပ်နှိပ်ပါက ဖျက်နိုင်သည်)", successTitle: "🎉 အောင်မြင်ပါသည်!", reOrder: "ပြင်မည်", closedTitle: "⏰ ပိတ်ပါသည်", closedMsg: "မှာယူနိုင်သည့်အချိန်:<br><b>[နေ့လယ်စာ] {lunch}</b><br><b>[ညစာ] {dinner}</b>", editProfile: "⚙️ ပြင်မည်", reqAuth: "ခွင့်ပြုချက်တောင်းရန်", backToOrder: "⬅ နောက်သို့", mealItem: "မှာယူသောအစားအစာ", totalAmount: "ကျသင့်ငွေစုစုပေါင်း", noMenu: "ယနေ့အတွက်ဆိုင်မရှိသေးပါ သို့မဟုတ် မီနူးမတင်ရသေးပါ။", empIdAlert: "ဝန်ထမ်းနံပါတ် မှားယွင်းနေပါသည်! အက္ခရာ ၁ လုံး + ဂဏန်း ၅ လုံး ဖြစ်ရမည် (ဥပမာ- A12345)" }
+      zh: { soldOut: "已訂完", stockLeft: "剩 {n} 份", soldOutAlert: "「{item}」已訂完，請改選其他餐點！", sending: "傳送中...", user: "訂購人", category: "類別", today: "今日", store: "店家", current: "目前已訂購", submit: "提交 / 修改訂單", cancel: "取消今日訂購", selectAlert: "請選擇餐點或勾選單點白飯！", confirmCancel: "確定要取消今日訂單嗎？（將自表單刪除）", regTitle: "身份設定 / 修改資料", empId: "工號 (Emp ID)", name: "姓名", bindBtn: "確認登入 / 儲存", addRice: "加購 / 單點白飯 (+$10)", riceOnlyLabel: "單點白飯", riceHint: "※ 可不選便當直接勾選單點白飯（再次點擊已選便當可取消選取）", successTitle: "🎉 訂購成功！", reOrder: "修改訂單", closedTitle: "⏰ 目前非開放訂餐時間", closedMsg: "開放訂餐時段：<br><b>【中餐】{lunch}</b><br><b>【晚餐】{dinner}</b>", editProfile: "⚙️ 修改個人資料", reqAuth: "申請修改授權 (寄送Email)", backToOrder: "⬅️ 返回訂餐頁面", mealItem: "餐點品項", totalAmount: "合計金額", noMenu: "今日無排定店家或菜單品項尚未上架", empIdAlert: "工號格式錯誤！必須為 1 個英文字母加 5 個數字 (例：A12345)" },
+      en: { soldOut: "Sold out", stockLeft: "{n} left", soldOutAlert: "\"{item}\" is sold out. Please choose another meal!", sending: "Sending...", user: "User", category: "Category", today: "Today", store: "Store", current: "Current Order", submit: "Submit / Update Order", cancel: "Cancel Today's Order", selectAlert: "Please select a meal or rice!", confirmCancel: "Are you sure you want to cancel today's order?", regTitle: "Profile Settings", empId: "Employee ID", name: "Name", bindBtn: "Submit / Save", addRice: "Add / Rice Only (+$10)", riceOnlyLabel: "Rice Only", riceHint: "* You can order rice alone without a meal (tap a selected meal again to uncheck)", successTitle: "🎉 Order Successful!", reOrder: "Modify Order", closedTitle: "⏰ Ordering Currently Closed", closedMsg: "Ordering Hours:<br><b>[Lunch] {lunch}</b><br><b>[Dinner] {dinner}</b>", editProfile: "⚙️ Edit Profile", reqAuth: "Request Edit Auth", backToOrder: "⬅️ Back to Order", mealItem: "Meal", totalAmount: "Total Amount", noMenu: "No store scheduled today or menu not uploaded yet.", empIdAlert: "Invalid ID! Must be 1 letter + 5 digits (e.g., A12345)" },
+      id: { soldOut: "Habis", stockLeft: "Sisa {n}", soldOutAlert: "\"{item}\" sudah habis. Silakan pilih menu lain!", sending: "Mengirim...", user: "Pemesan", category: "Kategori", today: "Hari ini", store: "Toko", current: "Pesanan saat ini", submit: "Kirim / Ubah Pesanan", cancel: "Batalkan Pesanan", selectAlert: "Silakan pilih makanan atau nasi!", confirmCancel: "Yakin ingin membatalkan pesanan hari ini?", regTitle: "Verifikasi Profil", empId: "ID Karyawan", name: "Nama", bindBtn: "Kirim / Masuk", addRice: "Tambah / Nasi Saja (+$10)", riceOnlyLabel: "Nasi Saja", riceHint: "* Bisa pesan nasi saja tanpa lauk (klik ulang menu terpilih untuk membatalkan)", successTitle: "🎉 Pesanan Berhasil!", reOrder: "Ubah Pesanan", closedTitle: "⏰ Pemesanan Ditutup", closedMsg: "Jam Pemesanan:<br><b>[Makan Siang] {lunch}</b><br><b>[Makan Malam] {dinner}</b>", editProfile: "⚙️ Ubah Profil", reqAuth: "Minta Izin", backToOrder: "⬅️ Kembali", mealItem: "Menu Pesanan", totalAmount: "Total Harga", noMenu: "Tidak ada toko yang dijadwalkan hari ini atau menu belum diunggah.", empIdAlert: "Format ID salah! Harus 1 huruf + 5 angka (contoh: A12345)" },
+      vi: { soldOut: "Hết món", stockLeft: "Còn {n} phần", soldOutAlert: "\"{item}\" đã hết. Vui lòng chọn món khác!", sending: "Đang gửi...", user: "Người đặt", category: "Loại", today: "Hôm nay", store: "Cửa hàng", current: "Đã đặt", submit: "Gửi / Sửa Đơn", cancel: "Hủy đặt hôm nay", selectAlert: "Vui lòng chọn món hoặc cơm trắng!", confirmCancel: "Bạn chắc muốn hủy đơn hôm nay?", regTitle: "Hồ sơ", empId: "Mã NV", name: "Tên", bindBtn: "Gửi / Đăng nhập", addRice: "Thêm / Chỉ Cơm Trắng (+$10)", riceOnlyLabel: "Chỉ Cơm Trắng", riceHint: "* Có thể chỉ đặt cơm trắng không cần chọn món (nhấn lại món đã chọn để bỏ chọn)", successTitle: "🎉 Thành công!", reOrder: "Sửa đơn hàng", closedTitle: "⏰ Đã đóng cửa", closedMsg: "Giờ đặt cơm:<br><b>[Trưa] {lunch}</b><br><b>[Tối] {dinner}</b>", editProfile: "⚙️ Sửa thông tin", reqAuth: "Xin quyền sửa", backToOrder: "⬅️ Quay lại", mealItem: "Món ăn", totalAmount: "Tổng cộng", noMenu: "Không có cửa hàng nào được lên lịch hôm nay hoặc thực đơn chưa được tải lên.", empIdAlert: "Sai mã NV! Phải là 1 chữ cái + 5 số (vd: A12345)" },
+      my: { soldOut: "ကုန်သွားပါပြီ", stockLeft: "{n} ခု ကျန်", soldOutAlert: "\"{item}\" ကုန်သွားပါပြီ။ အခြားဟင်းပွဲ ရွေးပါ!", sending: "ပို့နေသည်...", user: "မှာယူသူ", category: "အမျိုးအစား", today: "ယနေ့", store: "ဆိုင်", current: "လက်ရှိမှာထားသည်", submit: "အတည်ပြုသည်", cancel: "ယနေ့မှာယူမှုဖျက်မည်", selectAlert: "ကျေးဇူးပြု၍ ဟင်းပွဲ သို့မဟုတ် ထမင်းရွေးပါ!", confirmCancel: "ဖျက်ရန် သေချာပါသလား?", regTitle: "ကိုယ်ရေးအချက်အလက်", empId: "ဝန်ထမ်းနံပါတ်", name: "အမည်", bindBtn: "သိမ်းမည် / ဝင်မည်", addRice: "ထမင်းထပ်ထည့် / ထမင်းသီးသန့် (+$10)", riceOnlyLabel: "ထမင်းသီးသန့်", riceHint: "* ဟင်းပွဲမရွေးဘဲ ထမင်းသီးသန့်မှာယူနိုင်ပါသည် (ရွေးထားသောဟင်းပွဲကို ထပ်နှိပ်ပါက ဖျက်နိုင်သည်)", successTitle: "🎉 အောင်မြင်ပါသည်!", reOrder: "ပြင်မည်", closedTitle: "⏰ ပိတ်ပါသည်", closedMsg: "မှာယူနိုင်သည့်အချိန်:<br><b>[နေ့လယ်စာ] {lunch}</b><br><b>[ညစာ] {dinner}</b>", editProfile: "⚙️ ပြင်မည်", reqAuth: "ခွင့်ပြုချက်တောင်းရန်", backToOrder: "⬅ နောက်သို့", mealItem: "မှာယူသောအစားအစာ", totalAmount: "ကျသင့်ငွေစုစုပေါင်း", noMenu: "ယနေ့အတွက်ဆိုင်မရှိသေးပါ သို့မဟုတ် မီနူးမတင်ရသေးပါ။", empIdAlert: "ဝန်ထမ်းနံပါတ် မှားယွင်းနေပါသည်! အက္ခရာ ၁ လုံး + ဂဏန်း ၅ လုံး ဖြစ်ရမည် (ဥပမာ- A12345)" }
     };
 
     let currentLang = "zh";
     let globalData = {};
     let isFetched = false;
     let currentLineUserId = "";
+    let lastCheckedRadio = null;
+    let stockTimer = null;
+    let lastStockCheck = 0;
+    let lastActiveTime = Date.now();
 
     function normalizeStr(str) {
       if (!str) return "";
@@ -75,65 +86,82 @@
       try { localStorage.setItem("saved_emp_id", id); sessionStorage.setItem("saved_emp_id", id); } catch(e) {}
     }
 
-    async function callGasApi(action, data) {
-      const response = await fetch(GAS_API_URL, {
-        method: "POST",
-        body: JSON.stringify({ action: action, data: data })
-      });
-      return await response.json();
+    // timeoutMs：逾時秒數；retry：失敗時自動重試次數（只用於讀取，不用於送單）
+    async function callGasApi(action, data, timeoutMs = 45000, retry = 0) {
+      const controller = (typeof AbortController !== "undefined") ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+      try {
+        const response = await fetch(GAS_API_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: action, data: data }),
+          signal: controller ? controller.signal : undefined
+        });
+        return await response.json();
+      } catch (err) {
+        if (retry > 0) return await callGasApi(action, data, timeoutMs, retry - 1);
+        throw err;
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
     }
 
-    window.onload = function() {
+    function getLineIdForApi() {
+      return (!currentLineUserId || currentLineUserId === "TIMEOUT") ? "UNKNOWN" : currentLineUserId;
+    }
+
+    // 啟動：已有工號紀錄時「立刻」向後端要資料，不等 LINE 登入；LINE 身分取得後再於背景核對
+    let firstLoad = null;
+    (function boot() {
       const savedId = getStoredEmpId();
+      if (savedId) firstLoad = fetchBackendData(savedId);
 
+      const start = () => { if (!isFetched) firstLoad = fetchBackendData(savedId || "UNKNOWN"); };
       const timer = setTimeout(() => {
-        if (!isFetched) {
-          currentLineUserId = "TIMEOUT";
-          fetchBackendData(savedId || "UNKNOWN");
-        }
+        if (!isFetched) currentLineUserId = "TIMEOUT";
+        start();
       }, 2500);
+      const proceed = () => { clearTimeout(timer); start(); };
 
-      try {
-        if (typeof liff !== "undefined" && LIFF_ID) {
+      const initLiff = () => {
+        try {
+          if (typeof liff === "undefined" || !LIFF_ID) return proceed();
           liff.init({ liffId: LIFF_ID }).then(() => {
-            if (liff.isLoggedIn()) {
-              liff.getProfile().then(p => {
-                currentLineUserId = p.userId;
-                clearTimeout(timer);
-                fetchBackendData(savedId || "UNKNOWN");
-              }).catch(() => {
-                clearTimeout(timer);
-                fetchBackendData(savedId || "UNKNOWN");
-              });
-            } else {
-              clearTimeout(timer);
-              fetchBackendData(savedId || "UNKNOWN");
-            }
-          }).catch(() => {
-            clearTimeout(timer);
-            fetchBackendData(savedId || "UNKNOWN");
-          });
-        } else {
-          clearTimeout(timer);
-          fetchBackendData(savedId || "UNKNOWN");
-        }
-      } catch (e) {
-        clearTimeout(timer);
-        fetchBackendData(savedId || "UNKNOWN");
-      }
-    };
+            if (!liff.isLoggedIn()) return proceed();
+            return liff.getProfile().then(p => {
+              currentLineUserId = p.userId;
+              const alreadyFetched = isFetched;
+              proceed();
+              if (alreadyFetched) syncLineIdentity(savedId);
+            });
+          }).catch(proceed);
+        } catch (e) { proceed(); }
+      };
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initLiff);
+      else initLiff();
+    })();
+
+    // 背景核對 LINE 身分：已綁定且一致就不再呼叫；未綁定或不一致時，沿用原本「LINE ID + 工號」的比對與綁定
+    async function syncLineIdentity(savedId) {
+      try {
+        await firstLoad;
+        const shown = globalData || {};
+        if (shown.user && shown.user.lineId === currentLineUserId) return;
+        const res = await callGasApi("checkUserAndGetMenu", { lineId: getLineIdForApi(), empId: savedId || "UNKNOWN" }, 20000, 1);
+        const before = shown.user ? shown.user.empId : "";
+        const after = res.user ? res.user.empId : "";
+        if (globalData !== shown) return;
+        if (res.status !== "ERROR" && (res.status !== shown.status || before !== after)) renderPage(res);
+      } catch (e) {}
+    }
 
     async function fetchBackendData(empIdParam) {
       if (isFetched) return;
       isFetched = true;
       
-      const payload = {
-        lineId: (!currentLineUserId || currentLineUserId === "TIMEOUT") ? "UNKNOWN" : currentLineUserId,
-        empId: empIdParam
-      };
+      const payload = { lineId: getLineIdForApi(), empId: empIdParam };
 
       try {
-        const res = await callGasApi("checkUserAndGetMenu", payload);
+        const res = await callGasApi("checkUserAndGetMenu", payload, 20000, 1);
         renderPage(res);
       } catch (err) {
         document.getElementById('app').innerHTML = `
@@ -142,6 +170,87 @@
             <button class="btn" onclick="isFetched=false; window.location.reload();">🔄 重新載入</button>
           </div>`;
       }
+    }
+
+    // ==================== 每餐限量：即時剩餘份數 ====================
+    function isMyCurrentItem(key) {
+      return !!(globalData.existingOrder && normalizeStr(globalData.existingOrder.item) === key);
+    }
+
+    // 只更新畫面上的剩餘份數標籤，不重畫整頁，保留使用者已勾選的項目
+    function updateStockDisplay() {
+      const t = i18n[currentLang] || i18n["zh"];
+      const stock = globalData.stock || {};
+      let droppedItem = "";
+      document.querySelectorAll('input[name="food"]').forEach(radio => {
+        const label = radio.closest('label');
+        const tag = label.querySelector('.stock-tag');
+        const key = normalizeStr(radio.value);
+        const s = stock[key];
+        const soldOut = !!s && s.remaining <= 0;
+        const blocked = soldOut && !isMyCurrentItem(key); // 自己已訂的品項仍可再送出（例如加購白飯）
+
+        tag.className = 'stock-tag' + (s ? (soldOut ? ' stock-out' : ' stock-left') : '');
+        tag.textContent = s ? (soldOut ? t.soldOut : t.stockLeft.replace("{n}", s.remaining)) : '';
+        label.classList.toggle('sold-out', blocked);
+        radio.disabled = blocked;
+        if (blocked && radio.checked) {
+          radio.checked = false;
+          droppedItem = label.querySelector('.item-name').textContent;
+        }
+        if (blocked && lastCheckedRadio === radio) lastCheckedRadio = null;
+      });
+      return droppedItem;
+    }
+
+    async function refreshStock() {
+      if (document.hidden || !document.querySelector('input[name="food"]')) return;
+      const submitBtn = document.getElementById('submitBtn');
+      if (submitBtn && submitBtn.disabled) return; // 送單中不干擾
+      lastStockCheck = Date.now();
+      const shown = globalData;
+      try {
+        const r = await callGasApi("getStock", {}, 15000);
+        if (globalData !== shown || !document.querySelector('input[name="food"]')) return;
+        if (submitBtn && submitBtn.disabled) return;
+        if (r.status === "CLOSED" || (r.status === "OK" && (r.mealType !== shown.mealType || r.storeName !== shown.storeName))) {
+          // 已截止、換餐期或換店家：重新載入整頁
+          isFetched = false;
+          fetchBackendData(shown.user.empId);
+          return;
+        }
+        if (r.status !== "OK") return;
+        shown.stock = r.stock || {};
+        const dropped = updateStockDisplay();
+        const t = i18n[currentLang] || i18n["zh"];
+        if (dropped) alert(t.soldOutAlert.replace("{item}", dropped));
+      } catch (e) {}
+    }
+
+    // 有限量品項時每 20 秒更新一次，無限量時每 60 秒；閒置超過 10 分鐘或畫面在背景時暫停
+    function startStockPolling() {
+      if (stockTimer) return;
+      stockTimer = setInterval(() => {
+        if (Date.now() - lastActiveTime > 600000) return;
+        const hasLimit = Object.keys(globalData.stock || {}).length > 0;
+        if (Date.now() - lastStockCheck >= (hasLimit ? 20000 : 60000)) refreshStock();
+      }, 5000);
+      document.addEventListener('touchstart', markActive, { passive: true });
+      document.addEventListener('click', markActive);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) markActive(); });
+    }
+
+    function markActive() {
+      lastActiveTime = Date.now();
+      if (Date.now() - lastStockCheck > 60000) refreshStock(); // 切回畫面或久未更新時立刻更新
+    }
+
+    function setButtonBusy(btn, busy) {
+      if (!btn) return;
+      const t = i18n[currentLang] || i18n["zh"];
+      if (busy) { btn.dataset.label = btn.textContent; btn.textContent = "⏳ " + t.sending; }
+      else if (btn.dataset.label) btn.textContent = btn.dataset.label;
+      btn.disabled = busy;
     }
 
     function changeLanguage() {
@@ -209,6 +318,7 @@
     }
 
     function renderPage(res) {
+      if (res !== globalData) lastStockCheck = Date.now();
       globalData = res;
       const t = i18n[currentLang] || i18n["zh"];
 
@@ -322,7 +432,7 @@
           html += `
             <label>
               <input type="radio" name="food" value="${m.item_zh}" data-price="${m.price}"> 
-              ${displayName} ${m.price > 0 ? '- $' + m.price : ''}
+              <span class="item-name">${displayName}</span> ${m.price > 0 ? '- $' + m.price : ''}<span class="stock-tag"></span>
             </label>`;
         });
 
@@ -336,12 +446,12 @@
       }
 
       if (res.existingOrder) {
-        html += `<button class="btn btn-danger" onclick="cancelOrder()">${t.cancel}</button>`;
+        html += `<button class="btn btn-danger" id="cancelBtn" onclick="cancelOrder()">${t.cancel}</button>`;
       }
       document.getElementById('app').innerHTML = html;
 
       // 允許再次點擊已選便當取消選取，方便改為單點白飯
-      let lastCheckedRadio = null;
+      lastCheckedRadio = null;
       document.querySelectorAll('input[name="food"]').forEach(radio => {
         radio.addEventListener('click', function() {
           if (lastCheckedRadio === this) {
@@ -352,6 +462,8 @@
           }
         });
       });
+      updateStockDisplay();
+      startStockPolling();
     }
 
     async function submitRegister() {
@@ -428,7 +540,10 @@
       if (!selected && !isAddRice) return alert(t.selectAlert);
 
       const btn = document.getElementById('submitBtn');
-      if (btn) btn.disabled = true;
+      const cancelBtn = document.getElementById('cancelBtn');
+      setButtonBusy(btn, true);
+      if (cancelBtn) cancelBtn.disabled = true;
+      const release = () => { setButtonBusy(btn, false); if (cancelBtn) cancelBtn.disabled = false; };
 
       const payload = {
         mealType: globalData.mealType,
@@ -444,14 +559,23 @@
       try {
         const r = await callGasApi("handleOrder", { actionType: "SUBMIT", payload: payload });
         if (r.status === "OK") {
+          // 直接用後端回傳結果更新畫面資料，不必再整頁重讀
+          globalData.existingOrder = { item: r.detail.item, price: r.detail.total - r.detail.ricePrice, ricePrice: r.detail.ricePrice };
+          if (r.stock) globalData.stock = r.stock;
           showSuccessCard(r.detail);
+        } else if (r.status === "SOLD_OUT") {
+          const itemLabel = selected ? selected.closest('label').querySelector('.item-name').textContent : r.item;
+          release();
+          globalData.stock = r.stock || {};
+          updateStockDisplay();
+          alert(t.soldOutAlert.replace("{item}", itemLabel));
         } else {
           alert(r.message);
-          if (btn) btn.disabled = false;
+          release();
         }
       } catch (err) {
         alert("訂單送出失敗：" + err.message);
-        if (btn) btn.disabled = false;
+        release();
       }
     }
 
@@ -502,7 +626,7 @@
           <p><b>${t.mealItem}：</b>${displayItem}${riceDesc}</p>
           <p><b>${t.totalAmount}：</b>$${detail.total}</p>
           <hr style="border: none; border-top: 1px #eee solid; margin: 15px 0;">
-          <button class="btn" onclick="isFetched=false; fetchBackendData(globalData.user.empId)">${t.reOrder}</button>
+          <button class="btn" onclick="renderPage(globalData); refreshStock();">${t.reOrder}</button>
         </div>
       `;
     }
@@ -510,11 +634,27 @@
     async function cancelOrder() {
       const t = i18n[currentLang] || i18n["zh"];
       if (confirm(t.confirmCancel)) {
+        const btn = document.getElementById('cancelBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        setButtonBusy(btn, true);
+        if (submitBtn) submitBtn.disabled = true;
         const payload = { mealType: globalData.mealType, empId: globalData.user.empId };
-        const r = await callGasApi("handleOrder", { actionType: "CANCEL", payload: payload });
-        alert(r.message);
-        isFetched = false;
-        fetchBackendData(globalData.user.empId);
+        try {
+          const r = await callGasApi("handleOrder", { actionType: "CANCEL", payload: payload });
+          alert(r.message);
+          if (r.status === "OK") {
+            globalData.existingOrder = null;
+            if (r.stock) globalData.stock = r.stock;
+            renderPage(globalData);
+          } else {
+            isFetched = false;
+            fetchBackendData(globalData.user.empId);
+          }
+        } catch (err) {
+          alert("取消失敗：" + err.message);
+          setButtonBusy(btn, false);
+          if (submitBtn) submitBtn.disabled = false;
+        }
       }
     }
   </script>
