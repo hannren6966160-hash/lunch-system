@@ -33,6 +33,8 @@
     .stock-left { background: #fff7e6; color: #d46b08; }
     .stock-out { background: #e64340; color: white; }
     label.sold-out { color: #aaa; cursor: not-allowed; }
+    .food-option { position: relative; padding: 9px 0 9px 32px; margin-bottom: 0; line-height: 1.5; }
+    .food-option input { position: absolute; left: 2px; top: 10px; width: 20px; height: 20px; margin: 0; padding: 0; }
   </style>
 </head>
 <body>
@@ -51,7 +53,7 @@
   </div>
 
   <script>
-    const LIFF_ID = "2011587003-lxtbwXJF";
+    const LIFF_ID = "2011587003-IxtbwXJF";
     
     // ⚠️ 請修改為您最新的 Web 應用程式網址！
     const GAS_API_URL = "https://script.google.com/macros/s/AKfycbx_MXhZ2pBD3gKWvsH7wkCIaG1DDF9Lr8eeVEjDMNh1gXXL4nc3oUZuxHBc3kwx9D3E/exec";
@@ -430,7 +432,7 @@
           else if (currentLang === 'my' && m.item_my) displayName = m.item_my;
 
           html += `
-            <label>
+            <label class="food-option">
               <input type="radio" name="food" value="${m.item_zh}" data-price="${m.price}"> 
               <span class="item-name">${displayName}</span> ${m.price > 0 ? '- $' + m.price : ''}<span class="stock-tag"></span>
             </label>`;
@@ -438,7 +440,7 @@
 
         html += `
           <div class="rice-option">
-            <label><input type="checkbox" id="addRice"> ${t.addRice}</label>
+            <label class="food-option"><input type="checkbox" id="addRice"> ${t.addRice}</label>
             <div style="font-size:12px; color:#888; font-weight:normal; margin-top:4px;">${t.riceHint}</div>
           </div>
         </div>
