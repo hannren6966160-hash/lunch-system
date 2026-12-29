@@ -107,6 +107,18 @@
       }
     }
 
+    // 送單與取消專用：多人同時送單而排隊逾時時，自動重新排隊（最多共 3 次），員工不必自己重按。
+    // 排隊逾時代表這次完全沒有寫入，且同一人同一餐只保留一筆，所以重送不會重複訂購。
+    async function callOrderApi(data, btn) {
+      const t = i18n[currentLang] || i18n["zh"];
+      let r = await callGasApi("handleOrder", data);
+      for (let i = 2; i <= 3 && r.status === "ERROR" && String(r.message).includes("衝突超時"); i++) {
+        if (btn) btn.textContent = "⏳ " + t.sending + " (" + i + "/3)";
+        r = await callGasApi("handleOrder", data);
+      }
+      return r;
+    }
+
     function getLineIdForApi() {
       return (!currentLineUserId || currentLineUserId === "TIMEOUT") ? "UNKNOWN" : currentLineUserId;
     }
@@ -525,7 +537,14 @@
         const btn = document.querySelector('.btn-warning');
         if (btn) btn.disabled = true; 
 
-        const r = await callGasApi("requestEditAuth", { empId, targetEmail });
+        let r;
+        try {
+          r = await callGasApi("requestEditAuth", { empId, targetEmail });
+        } catch (err) {
+          alert("申請送出失敗：" + err.message);
+          if (btn) btn.disabled = false;
+          return;
+        }
         alert(r.message);
         
         isFetched = false;
@@ -559,7 +578,7 @@
       };
 
       try {
-        const r = await callGasApi("handleOrder", { actionType: "SUBMIT", payload: payload });
+        const r = await callOrderApi({ actionType: "SUBMIT", payload: payload }, btn);
         if (r.status === "OK") {
           // 直接用後端回傳結果更新畫面資料，不必再整頁重讀
           globalData.existingOrder = { item: r.detail.item, price: r.detail.total - r.detail.ricePrice, ricePrice: r.detail.ricePrice };
@@ -642,7 +661,7 @@
         if (submitBtn) submitBtn.disabled = true;
         const payload = { mealType: globalData.mealType, empId: globalData.user.empId };
         try {
-          const r = await callGasApi("handleOrder", { actionType: "CANCEL", payload: payload });
+          const r = await callOrderApi({ actionType: "CANCEL", payload: payload }, btn);
           alert(r.message);
           if (r.status === "OK") {
             globalData.existingOrder = null;
